@@ -91,11 +91,13 @@ The following command is a shell script that summarizes the compilation commands
 
 > `openairinterface5g /cmake_targets/oaisim_noS1_build_oai/`
 
+## <b>OpenAirInterface eNB and UE without the EPC (nos1)</b> 
+
+<img width="1065" alt="screen shot 2019-01-17 at 3 19 32 pm" src="https://user-images.githubusercontent.com/35240020/51339341-80ca5c80-1a8c-11e9-81cb-a684d3cd0fee.png">
+ 
+                                                 [Online Access]
+
 # Running OAISIM without S1
-
-
-
-
 
 The important command is ”source init nas nos1” to load the nasmesh Kernel Module and Setup the OAI Interface.
 
@@ -128,7 +130,7 @@ source init_nas_nos1`
 
 
 
-* <b> Communicate between UE and eNB </b> 
+* ### <b> Communicate between UE and eNB </b> 
 
 * IP address for eNB 
 > `10.0.1.1`  
