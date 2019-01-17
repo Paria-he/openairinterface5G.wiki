@@ -6,7 +6,7 @@ Installation and Configuration of Radio Access Network: Open Air Interface (OAI)
 * [Fetch, Install and Configure E-UTRAN](#Fetch-Install-and-Configure-E_UTRAN)
 
 # Operating System and Kernal Requirements
-Using the master branch in the OpenAirInterface Github repositories is recommended, it is important to install Ubuntu 14.04 LTS with low-latency kernel 3.19. because OpenAirInterface is very sensitive to version numbers of Linux kernel.
+Using the master branch in the OpenAirInterface Github repository is recommended, it is important to install Ubuntu 14.04 LTS with low-latency kernel 3.19. because OpenAirInterface is very sensitive to version numbers of Linux kernel.
 After downloading Ubuntu 14.04 from Ubuntu’s website then install it, besides low-latency Linux kernel version 3.19 is required.
 
 * To find the version of your Ubuntu 
@@ -14,9 +14,8 @@ After downloading Ubuntu 14.04 from Ubuntu’s website then install it, besides 
 > `lsb_release -a`
 
 * For Ubuntu 14.04.3 LTS (master branch)
-> `sudo apt-get update`
-
-> `sudo apt-get dist-upgrade`
+> sudo apt-get update  
+sudo apt-get dist-upgrade
 
 > `sudo apt-get install linux-image-3.19.0-61-lowlatency linux-headers-3.19.0-61-lowlatency`
 * For Ubuntu 16.04 LTS (develop branch)
@@ -46,23 +45,41 @@ Disabling CPU Frequency scaling is required, first Install cpufrequtils
 > `sudo apt-get install cpufrequtils`
 
 then update the Governor to performance
-> `sudo apt-get install cpufrequtils`
-
-> `sudo echo GOVERNOR="performance"  > /etc/default/cpufrequtils`
-
-> `sudo update-rc.d ondemand disable`
-
-> `sudo /etc/init.d/cpufrequtils restart`
+> sudo apt-get install cpufrequtils  
+sudo echo GOVERNOR="performance"  > /etc/default/cpufrequtils  
+sudo update-rc.d ondemand disable  
+sudo /etc/init.d/cpufrequtils restart
 
 Install i7z utility to check the CPU to its frequency if it is changing then it is essential to fix the CPU issue before proceeding further. We will face the real- time issues with eNB/UE/RRH. Thus, The CPU should not change its frequency by more than 1-2 hertz and should not be any C-state other than C0.
 
-> `sudo apt-get install i7z`
-
-> `sudo i7z`
+> sudo apt-get install i7z  
+sudo i7z
 
 More information can be found in the OAI GitLab 
 
 * [OAI - Openair kernel main setup](#https://gitlab.eurecom.fr/oai/openairinterface5g/wikis/OpenAirKernelMainSetup)
 
 # Fetch, Install and Configure E_UTRAN
-OpenAirInterface Github repositories is recommended, it is important to install Ubuntu 14.04 LTS with low-latency kernel 3.19. because OpenAirInterface is very sensitive to version numbers of Linux kernel.
+The OpenAirInterface software can be obtained from their gitLab server. Check out RAN repository (eNB RAN + UE RAN) for Ubuntu 14.04 Get the master branch (Stable).
+
+* For Ubuntu 14.04.3 LTS (master branch)
+
+> `git clone https://gitlab.eurecom.fr/oai/openairinterface5g.git`
+
+The following important command permits to set up automatically the environment variables in the .bashrc. So it is unnecessary to set manually the environment variables.
+
+> cd openairinterface  
+source oaienv   
+
+* to prevents problems during the compilation due to the variables declarations
+
+> cd cmake_targets  
+./build_oai -I    # need to run only once
+
+The following command is a shell script that summarizes the compilation commands of the openairinterface5g code for different purposes.
+> ./build_oai -h
+
+
+
+
+
