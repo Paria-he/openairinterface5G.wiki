@@ -6,6 +6,9 @@ Installation and Configuration of Radio Access Network: Open Air Interface (OAI)
 * [Fetch, Install and Configure E-UTRAN](#Fetch-Install-and-Configure-E_UTRAN)
 * [Running OAISIM without S1](#Running-OAISIM-without-S1)
 * [New OpenAir LTE Emulation without S1](#New-OpenAir-LTE-Emulation-without-S1)
+* [Openairinterface5g Structure](#Openairinterface5g-Structure)
+
+
 
 # Operating System and Kernel Requirements
 Using the master branch in the OpenAirInterface Github repository is recommended, it is important to install Ubuntu 14.04 LTS with low-latency kernel 3.19. because OpenAirInterface is very sensitive to version numbers of Linux kernel.
@@ -168,5 +171,12 @@ Modifying a file in the ”targets/PROJECTS/GENERIC-LTE-EPC/CONF/YYY.conf” dir
 
 > `./build_oai --UE -t ETHERNET --noS1`
 
+# Openairinterface5g Structure
+
+* <b>Openair1</b> folder includes the Channel simulation, and physical layer and the definition of its parameters, as well as an OAI user can emulate a real wireless system with the software included in this folder.  
+
+* <b>Openair2</b> folder contains all the software that permits to implement the layer2 stack that includes Medium Access Control (MAC), Radio Link Control (RLC), Packet Data Convergence Protocol(PDCP) and the Radio Resource Control layer(RRC), and implementing all medium access protocols are allowed.  
+
+* <b>Openair3</b> contains interfaces S1-C, S1-U (GTP, SCTP, S1AP) and NAS UE , all the modules related to the layer3.
 
 
